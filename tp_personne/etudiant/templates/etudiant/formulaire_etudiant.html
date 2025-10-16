@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Étudiants</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">Formulaire d'Étudiant</h1>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_nom">Nom:</label>
+                <input type="text" class="form-control" id="id_nom" name="nom" value="{{ etudiant.nom|default_if_none:'' }}">
+                {{ form.nom.errors }}
+            </div>
+            <div class="form-group">
+                <label for="id_prenom">Prénom:</label>
+                <input type="text" class="form-control" id="id_prenom" name="prenom" value="{{ etudiant.prenom|default_if_none:'' }}">
+                {{ form.prenom.errors }}  
+            </div>
+            <div class="form-group">
+                <label for="id_age">Âge:</label>
+                <input type="number" class="form-control" id="id_age" name="age" value="{{ etudiant.age|default_if_none:'' }}">
+                {{ form.age.errors }}
+            </div>
+            <div class="form-group">
+                <label for="id_nci">NCI:</label>
+               <input type="text" class="form-control" id="id_nci" name="nci" value="{{ etudiant.nci|default_if_none:'' }}">
+                {{ form.nci.errors }}
+            </div>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{% url 'liste_etudiant' %}" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</body>
+</html>

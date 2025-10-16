@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Étudiants</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">Confirmation de la Suppression</h1>
+        <p>Êtes-vous sûr de vouloir supprimer l'étudiant suivant ?</p>
+        <ul>
+            <li><strong>Nom:</strong> {{ etudiant.nom }}</li>
+            <li><strong>Prénom:</strong> {{ etudiant.prenom }}</li>
+            <li><strong>Âge:</strong> {{ etudiant.age }}</li>
+            <li><strong>NCI:</strong> {{ etudiant.nci }}</li>
+        </ul>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Confirmer la Suppression</button>
+            <a href="{% url 'liste_etudiant' %}" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</body>
